@@ -26,7 +26,7 @@ select name,salary,get_bonus(salary) as bonus
 from staff 
 order by name;
 
--- IF/ Else 
+-- 2. IF/ Else 
 create function salary_level (p_salary int)
 returns varchar(10)
 deterministic
@@ -41,7 +41,7 @@ select name,salary,salary_level(salary) as level
 from staff s 
 order by name;
 
--- Table reading
+-- 3. Table reading
 Create Function dept_average(p_department varchar(20))
 returns INT
 reads sql data
@@ -55,7 +55,7 @@ end
 
 select dept_average('IT') as it_average, dept_average('HR') as hr_average;
 
--- we also able to use in Where clause
+-- 4. we also able to use in Where clause
 select name,department, salary
 from staff
 where salary>dept_average(department)
