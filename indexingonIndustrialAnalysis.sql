@@ -15,79 +15,68 @@ variable_category VARCHAR(50),
 value INTEGER (50),
 Industry_code_ANZSICO6 VARCHAR(50)
 );
-SELECT column_name from information_schema.columns
-where table_name='Industry_financials';
 
-insert into Industry_financials 
-select * from `industry_records.csv`;
+-- inserting data into industry_financials from CSV file (60000+ data)
 
--- Error occur at insertion because of incorrect datatype and size
--- Altering each column if datatype and size provide error 
+select * from Industry_financials;
+-- output time 
+-- 60255 row(s) fetched - 0.211s (0.068s fetch), on 2026-12-16 at 10:27:50
 
-alter table Industry_financials 
-modify Industry_code_ANZSICO6 VARCHAR(150);
-
-alter table Industry_financials 
-modify variable_name varchar(100);
-
-alter table Industry_financials 
-modify Industry_code_NZSIOC varchar(50);
-
-alter table Industry_financials 
-modify Industry_name_NZSIOC VARCHAR(100);
-
-alter table Industry_financials 
-modify value varchar (50);
-
--- after fixing error inserting data into industry_financials table
-
-insert into Industry_financials 
-select * from `industry_records.csv` ;
-
--- showing details of the table industry_financials
-
-select column_name,DATA_TYPE from information_schema.COLUMNS
-where table_name='Industry_financials';
-
+-- INDEX CREATION
 create index ids_code_idx
 on Industry_financials(Industry_code_NZSIOC);
 
--- select 
+-- After INDEXING
 select * from Industry_financials;
+-- Output
+-- 60255 row(s) fetched - 0.189s (0.062s fetch), on 2026-12-16 at 10:30:05
 
+-- before indexing on column
 select * from Industry_financials
 where  variable_category='Financial ratios';
--- 400 row(s) fetched - 0.006s (0.001s fetch), on 2026-12-14 at 15:37:29
+-- 12883 row(s) fetched - 0.085s (0.026s fetch), on 2026-12-16 at 10:30:58
+
+-- Index on variable_category column
 create index VarCat
 on Industry_financials(variable_category);
 
+-- after creating index
 select * from Industry_financials
 where variable_category='Financial ratios';
--- 200 row(s) fetched - 0.007s, on 2026-12-14 at 15:44:26
+-- output 
+-- 12883 row(s) fetched - 0.085s (0.021s fetch), on 2026-12-16 at 10:31:50
 
-drop index ids_code_idx on Industry_financials;
-
+-- BEFORE INDEXING
 select * from Industry_financials
 where Industry_code_NZSIOC='AA32';
+-- output 
+-- 403 row(s) fetched - 0.008s (0.001s fetch), on 2026-12-16 at 10:33:38
 
--- 400 row(s) fetched - 0.083s (0.001s fetch), on 2026-12-14 at 15:50:23
-
+-- INDEXING
 create index idx_ind_code
 on Industry_financials (Industry_code_NZSIOC);
 
+-- After INDEXING
 select * from Industry_financials
 where Industry_code_NZSIOC='AA32';
 
--- 200 row(s) fetched - 0.004s (0.001s fetch), on 2026-12-14 at 15:52:36
--- Composite Index
+-- 403 row(s) fetched - 0.006s, on 2026-12-16 at 10:34:28
 
+-- BEFORE INDEXING
 select * from Industry_financials
 where variable_code='H10' and value='9483';
--- 1 row(s) fetched - 0.077s, on 2026-12-14 at 15:56:29
+-- 1 row(s) fetched - 0.049s, on 2026-12-16 at 10:35:43
 
-create index idx_code_value
-on Industry_financials(variable_code,value);
+-- INDEXING
+create index idx_vrCode
+on Industry_financials(variable_code);
 
+create index idx_value
+on Industry_financials(value);
+
+-- After
 select * from Industry_financials
 where variable_code='H10' and value='9483';
--- 1 row(s) fetched - 0.037s, on 2026-12-14 at 15:57:49
+
+-- OUTPUT
+-- 1 row(s) fetched - 0.003s, on 2026-12-16 at 10:38:50
