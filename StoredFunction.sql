@@ -14,7 +14,7 @@ INSERT INTO staff VALUES
     ('Firoj',  'HR', 45000),
     ('Gita',   'HR', 40000);
 
--- 1.Sample stored Function 
+-- 1.Simple stored Function 
 create function get_bonus(p_salary INT)
 returns int
 deterministic 
