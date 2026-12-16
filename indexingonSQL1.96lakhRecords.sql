@@ -15,7 +15,7 @@ CREATE TABLE customers (
     `Subscription Date` DATE,
     `Website` VARCHAR(255)
 );
--- importing Customers.csv file as Customers table into indexing_db
+-- importing Customers.csv file as Customers table into indexing_db.customers
  
 -- before indexing
 
@@ -33,13 +33,22 @@ from customers;
 -- output time
 -- 196423 row(s) fetched - 0.317s (0.027s fetch), on 2026-12-15 at 17:43:21
 
-Create index idx_fullname
-on customers(FirstName,LastName);
+
+
+Create index idx_firstname
+on customers(FirstName);
+
+Create index idx_lastname
+on customers(LastName);
 
 Create Index idx_customer_id
 on customers (customerid);
 
 -- After Creating Index
+
+select * from customers;
+-- 196423 row(s) fetched - 0.809s (0.378s fetch), on 2026-12-16 at 10:49:13
+
 select customerid
 from customers;
 -- output time
@@ -48,6 +57,4 @@ from customers;
 select concat(Firstname,' ',LastName) as FullName
 from customers;
 -- output time
--- 196423 row(s) fetched - 0.301s (0.021s fetch), on 2026-12-15 at 17:52:05
-
-
+-- 196423 row(s) fetched - 0.318s (0.031s fetch), on 2026-12-16 at 10:46:43
