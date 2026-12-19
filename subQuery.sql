@@ -163,8 +163,3 @@ customer_total_spent as(
 	on po.customer_id=so.customer_id
 	)
 	select SUM(total_price) as total_spent from customer_total_spent;
-
-	/*
-	Window finctions
-
-	*/
