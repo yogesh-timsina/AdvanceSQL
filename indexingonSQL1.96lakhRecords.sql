@@ -1,20 +1,6 @@
 create database indexing_db;
 use indexing_db;
 
-CREATE TABLE customers (
-    `Index` INT PRIMARY KEY,
-    `Customer Id` VARCHAR(50),
-    `First Name` VARCHAR(100),
-    `Last Name` VARCHAR(100),
-    `Company` VARCHAR(150),
-    `City` VARCHAR(100),
-    `Country` VARCHAR(100),
-    `Phone 1` VARCHAR(50),
-    `Phone 2` VARCHAR(50),
-    `Email` VARCHAR(150),
-    `Subscription Date` DATE,
-    `Website` VARCHAR(255)
-);
 -- importing Customers.csv file as Customers table into indexing_db.customers
  
 -- before indexing
