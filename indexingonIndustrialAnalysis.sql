@@ -1,20 +1,7 @@
 create Database Industry_financials_analysis;
 use Industry_financials_analysis;
 
--- Creating table for industry_financials_analysis
 
-create table Industry_financials(
-Year INTEGER,
-Industry_aggregation_NZSIOC VARCHAR(100),
-Industry_code_NZSIOC INTEGER(20),
-Industry_name_NZSIOC VARCHAR(50),
-Units VARCHAR(50),
-Variable_code VARCHAR(50),
-variable_name varchar(50),
-variable_category VARCHAR(50),
-value INTEGER (50),
-Industry_code_ANZSICO6 VARCHAR(50)
-);
 
 -- inserting data into industry_financials from CSV file (60000+ data)
 
