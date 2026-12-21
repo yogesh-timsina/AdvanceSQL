@@ -5,6 +5,7 @@
 	- Materialized view->doesnot auto update
 3.Synonyms
 4.Basic Stored Procedure
+5.triggers
 
 */
 -- Indexing
@@ -240,14 +241,13 @@ select
     DATEDIFF(DAY,order_date,ISNULL(shipped_date,GETDATE())) as day_diff
 from sales.orders;
 
---fill values temporary
---ISNULL / Coalesce
+-- fill values temporary
+-- ISNULL / Coalesce
 
 select
     shipped_date,ISNULL(shipped_date,GETDATE()) as filled_date
 from sales.orders;
 
-----
 select
     shipped_date,ISNULL(shipped_date,GETDATE()) as filled_date,
     COALESCE(shipped_date,getdate())
@@ -259,7 +259,7 @@ select
     DATEADD(DAY,2,required_date) as date_added
 from sales.orders;
 
--- trigeers  
+-- 5. trigeers  
 
 drop trigger if exists my_trigger;
 
